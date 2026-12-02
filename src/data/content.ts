@@ -4,6 +4,7 @@
 import type { ImageMetadata } from 'astro';
 import itf2026 from '../assets/events/ivoire-tech-forum-2026.jpg';
 import metaConnect2026 from '../assets/events/meta-connect-2026.jpg';
+import cyberImmersion2026 from '../assets/events/cyber-immersion-2026.jpg';
 
 export type Lang = 'fr' | 'en';
 type Text = Record<Lang, string>;
@@ -199,19 +200,20 @@ export interface TechEvent {
   // Affiche ou photo de l'événement, dans src/assets/events/.
   image?: ImageMetadata;
 }
+// Du plus récent au plus ancien : le premier est mis en avant.
 export const events: TechEvent[] = [
   {
-    name: 'Ivoire Tech Forum 2026',
-    day: { fr: 'Du mercredi 11 au vendredi 13 novembre 2026', en: 'Wednesday, November 11 – Friday, November 13, 2026' },
-    time: { fr: '8 h 30 – 18 h', en: '8:30 AM – 6:00 PM' },
-    place: 'Sofitel Abidjan Hôtel Ivoire, Abidjan',
+    name: 'Cyber Immersion 2026',
+    day: { fr: 'Jeudi 3 décembre 2026', en: 'Thursday, December 3, 2026' },
+    time: { fr: '8 h – 17 h 50', en: '8:00 AM – 5:50 PM' },
+    place: 'Capitol Hôtel, Cocody Riviera Golf, Abidjan',
     summary: {
-      fr: '2ᵉ édition du forum de référence sur les technologies émergentes et l’innovation en Afrique de l’Ouest, sur le thème « Innover pour transformer ».',
-      en: '2nd edition of the reference forum on emerging technologies and innovation in West Africa, themed “Innovate to transform”.',
+      fr: 'Journée immersive de l’APSI-CI sur la cybersécurité, « Gouverner. Détecter. Décider. » : 6 ateliers pratiques pour se préparer à une cyberattaque.',
+      en: 'APSI-CI’s immersive cybersecurity day, “Govern. Detect. Decide.”: 6 hands-on workshops to get ready for a cyberattack.',
     },
-    tags: ['ITF 2026', 'Visiteur', 'Innovation'],
-    url: 'https://luma.com/2dppzs5y',
-    image: itf2026,
+    tags: ['Cybersécurité', 'APSI-CI', 'Ateliers'],
+    url: 'https://cyber-immersion2026.apsi.ci/',
+    image: cyberImmersion2026,
   },
   {
     name: 'META CONNECT 2026',
@@ -225,6 +227,19 @@ export const events: TechEvent[] = [
     tags: ['Compétences & IA', 'Participant', 'Networking'],
     url: 'https://luma.com/1yj762bg',
     image: metaConnect2026,
+  },
+  {
+    name: 'Ivoire Tech Forum 2026',
+    day: { fr: 'Du mercredi 11 au vendredi 13 novembre 2026', en: 'Wednesday, November 11 – Friday, November 13, 2026' },
+    time: { fr: '8 h 30 – 18 h', en: '8:30 AM – 6:00 PM' },
+    place: 'Sofitel Abidjan Hôtel Ivoire, Abidjan',
+    summary: {
+      fr: '2ᵉ édition du forum de référence sur les technologies émergentes et l’innovation en Afrique de l’Ouest, sur le thème « Innover pour transformer ».',
+      en: '2nd edition of the reference forum on emerging technologies and innovation in West Africa, themed “Innovate to transform”.',
+    },
+    tags: ['ITF 2026', 'Visiteur', 'Innovation'],
+    url: 'https://luma.com/2dppzs5y',
+    image: itf2026,
   },
 ];
 
