@@ -46,7 +46,7 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
       >{t.ctaContact}</a
     >
   </div>
-  <ul class="mt-6 flex items-center gap-1" aria-label={t.socialLabel}>
+  <ul class="mt-6 flex flex-wrap items-center gap-1" aria-label={t.socialLabel}>
     {
       [
         { href: profile.linkedin, icon: 'linkedin', label: 'LinkedIn' },
@@ -67,6 +67,17 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
           </li>
         ))
     }
+    <li class="ml-2">
+      <a
+        href={profile.cv}
+        download
+        type="application/pdf"
+        class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold transition-colors duration-200 hover:border-accent hover:text-accent"
+      >
+        <Icon name="download" class="size-4" />
+        {t.cvLabel}
+      </a>
+    </li>
   </ul>
   </div>
 </section>

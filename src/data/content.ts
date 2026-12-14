@@ -15,6 +15,8 @@ export const profile = {
   email: 'modestekoffi005@gmail.com',
   // Laisser vide pour masquer le lien.
   linkedin: 'https://www.linkedin.com/in/modeste-koffi-odoo/',
+  // CV en PDF, servi depuis public/.
+  cv: '/cv-modeste-junior-koffi.pdf',
 };
 
 export interface Project {
@@ -245,7 +247,7 @@ export const events: TechEvent[] = [
 
 export const ui = {
   fr: {
-    metaTitle: 'Modeste Junior Koffi — Ingénieur logiciel, développeur intégrateur Odoo',
+    metaTitle: 'Modeste Junior Koffi — Consultant technico-fonctionnel Odoo, ingénieur logiciel',
     metaDescription:
       "Développeur Odoo : modules, outils et agents IA pour les consultants, intégrateurs et PME d'Afrique de l'Ouest francophone.",
     skip: 'Aller au contenu',
@@ -253,7 +255,8 @@ export const ui = {
     themeToggle: 'Changer de thème',
     langSwitch: 'English',
     langSwitchLabel: 'Read this site in English',
-    role: 'Ingénieur logiciel · Développeur intégrateur Odoo',
+    role: 'Consultant technico-fonctionnel Odoo · Ingénieur logiciel',
+    cvLabel: 'Mon CV (PDF)',
     pitch:
       "Je conçois des modules Odoo, des outils et des agents IA pour les consultants, intégrateurs et PME d'Afrique de l'Ouest francophone.",
     ctaProjects: 'Voir les projets',
@@ -315,7 +318,7 @@ export const ui = {
     source: 'Code source',
   },
   en: {
-    metaTitle: 'Modeste Junior Koffi — Software Engineer, Odoo Developer & Integrator',
+    metaTitle: 'Modeste Junior Koffi — Techno-functional Odoo Consultant, Software Engineer',
     metaDescription:
       'Odoo developer: modules, tools and AI agents for Odoo consultants, integrators and small businesses in French-speaking West Africa.',
     skip: 'Skip to content',
@@ -323,7 +326,8 @@ export const ui = {
     themeToggle: 'Toggle theme',
     langSwitch: 'Français',
     langSwitchLabel: 'Lire ce site en français',
-    role: 'Software Engineer · Odoo Developer & Integrator',
+    role: 'Techno-functional Odoo Consultant · Software Engineer',
+    cvLabel: 'My CV (PDF, French)',
     pitch:
       'I build Odoo modules, tools and AI agents for consultants, integrators and small businesses in French-speaking West Africa.',
     ctaProjects: 'See projects',
