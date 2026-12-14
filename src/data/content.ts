@@ -286,7 +286,7 @@ export const ui = {
     role: 'Consultant technico-fonctionnel Odoo · Ingénieur logiciel',
     cvLabel: 'Mon CV (PDF)',
     pitch:
-      "Je conçois des modules Odoo, des outils et des agents IA pour les consultants, intégrateurs et PME d'Afrique de l'Ouest francophone.",
+      'J’accompagne les PME d’Afrique de l’Ouest dans la mise en place d’Odoo, du cadrage du besoin à la mise en production. Un seul interlocuteur pour le fonctionnel et le technique.',
     projectsTitle: 'Projets',
     projectsIntro: 'Code ouvert, testé, documenté en français et en anglais.',
     featured: 'Projet phare',
@@ -359,7 +359,7 @@ export const ui = {
     role: 'Techno-functional Odoo Consultant · Software Engineer',
     cvLabel: 'My CV (PDF, French)',
     pitch:
-      'I build Odoo modules, tools and AI agents for consultants, integrators and small businesses in French-speaking West Africa.',
+      'I help small businesses in West Africa roll out Odoo, from scoping their needs to go-live. One contact for both the functional and the technical side.',
     projectsTitle: 'Projects',
     projectsIntro: 'Open, tested code, documented in French and English.',
     featured: 'Featured project',
