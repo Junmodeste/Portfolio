@@ -94,3 +94,11 @@
   opacity: 0.5;
   mask-image: linear-gradient(to left, black, transparent 70%);
 }
+
+/* Visuel généré pour un projet sans capture : dégradé de l'accent et grille fine. */
+.project-cover {
+  background:
+    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 30% 20%, var(--accent-soft), var(--card) 75%);
+}

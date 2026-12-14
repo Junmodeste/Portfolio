@@ -1,0 +1,203 @@
+---
+// Schéma animé d'une mise en place Odoo : 8 applications reliées à un cœur central,
+// des points de données circulent vers le cœur. Tout est animé en SMIL (une seule horloge).
+import Icon from './Icon.astro';
+
+interface Props {
+  modules: readonly string[];
+  center: string;
+  label: string;
+}
+const { modules, center, label } = Astro.props;
+
+const C = 260;
+const TILE_R = 195;
+const deg = (d: number) => (d * Math.PI) / 180;
+const at = (angle: number, r: number) => ({ x: C + r * Math.cos(deg(angle)), y: C + r * Math.sin(deg(angle)) });
+const f = (n: number) => n.toFixed(1);
+
+// Ordre des modules : du haut, dans le sens des aiguilles d'une montre.
+const icons = ['users', 'trending-up', 'shopping-cart', 'credit-card', 'cog', 'bar-chart', 'package', 'user-round'];
+const tones = ['violet', 'pink', 'pink', 'blue', 'blue', 'blue', 'violet', 'violet'];
+
+const tiles = modules.map((name, i) => {
+  const angle = -90 + i * 45;
+  const pos = at(angle, TILE_R);
+  const from = at(angle, TILE_R - 50);
+  const to = at(angle, 86);
+  const ctrl = at(angle + 9, (TILE_R - 50 + 86) / 2);
+  return {
+    name,
+    icon: icons[i],
+    tone: tones[i],
+    pos,
+    from,
+    to,
+    // Du module vers le cœur : les données remontent dans l'ERP.
+    path: `M${f(from.x)} ${f(from.y)} Q${f(ctrl.x)} ${f(ctrl.y)} ${f(to.x)} ${f(to.y)}`,
+    begin: `${(i * 0.33).toFixed(2)}s`,
+  };
+});
+---
+
+<figure class="erp-hub -mx-4 my-0 sm:mx-0">
+  <svg viewBox="0 0 520 520" role="img" aria-label={label} class="mx-auto h-auto w-full max-w-[520px]">
+    <defs>
+      <linearGradient id="hub-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" class="stop-violet" />
+        <stop offset="0.5" class="stop-pink" />
+        <stop offset="1" class="stop-blue" />
+      </linearGradient>
+      <radialGradient id="hub-halo">
+        <stop offset="0.6" class="stop-violet" stop-opacity="0.35" />
+        <stop offset="1" class="stop-violet" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <circle cx={C} cy={C} r={TILE_R} class="hub-orbit" fill="none" />
+
+    {
+      tiles.map((t) => (
+        <g class={`tone-${t.tone}`}>
+          <path d={t.path} class="hub-link" fill="none" />
+          <circle cx={t.from.x} cy={t.from.y} r="3.5" class="hub-joint" />
+          <circle cx={t.to.x} cy={t.to.y} r="3.5" class="hub-joint" />
+        </g>
+      ))
+    }
+
+    <circle cx={C} cy={C} r="118" fill="url(#hub-halo)">
+      <animate attributeName="opacity" dur="3.2s" repeatCount="indefinite" values="0.55;1;0.55" />
+    </circle>
+    <circle cx={C} cy={C} r="100" class="hub-spin" fill="none" stroke="url(#hub-ring)">
+      <animateTransform attributeName="transform" type="rotate" from={`0 ${C} ${C}`} to={`360 ${C} ${C}`} dur="24s" repeatCount="indefinite" />
+    </circle>
+    <circle cx={C} cy={C} r="80" class="hub-core" stroke="url(#hub-ring)" />
+    <text x={C} y={C + 6} text-anchor="middle" class="hub-title">Odoo</text>
+    <text x={C} y={C + 30} text-anchor="middle" class="hub-sub">{center}</text>
+
+    {
+      tiles.map((t) => (
+        <g class={`tone-${t.tone}`}>
+          <circle r="4.5" class="hub-pulse" opacity="0">
+            <animateMotion dur="2.6s" begin={t.begin} repeatCount="indefinite" path={t.path} />
+            <animate attributeName="opacity" dur="2.6s" begin={t.begin} repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.85;1" />
+          </circle>
+        </g>
+      ))
+    }
+
+    {
+      tiles.map((t) => (
+        <g class={`hub-tile tone-${t.tone}`}>
+          <rect x={t.pos.x - 54} y={t.pos.y - 44} width="108" height="88" rx="16" />
+          <Icon name={t.icon} class="" x={t.pos.x - 15} y={t.pos.y - 32} width={30} height={30} />
+          <text x={t.pos.x} y={t.pos.y + 26} text-anchor="middle" class="hub-label">
+            {t.name}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+</figure>
+
+<script>
+  // Mouvement réduit : schéma figé, sans points en mouvement.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<SVGSVGElement>('.erp-hub svg').forEach((svg) => {
+      svg.pauseAnimations();
+      svg.closest('.erp-hub')?.classList.add('is-static');
+    });
+  }
+</script>
+
+<style>
+  .erp-hub {
+    --hub-violet: #7c3aed;
+    --hub-pink: #db2777;
+    --hub-blue: #2563eb;
+  }
+  :global(.dark) .erp-hub {
+    --hub-violet: #a78bfa;
+    --hub-pink: #f472b6;
+    --hub-blue: #60a5fa;
+  }
+  .stop-violet {
+    stop-color: var(--hub-violet);
+  }
+  .stop-pink {
+    stop-color: var(--hub-pink);
+  }
+  .stop-blue {
+    stop-color: var(--hub-blue);
+  }
+  .tone-violet {
+    --tone: var(--hub-violet);
+  }
+  .tone-pink {
+    --tone: var(--hub-pink);
+  }
+  .tone-blue {
+    --tone: var(--hub-blue);
+  }
+
+  .hub-orbit {
+    stroke: var(--border);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 8;
+  }
+  .hub-link {
+    stroke: var(--tone);
+    stroke-width: 2;
+    opacity: 0.45;
+  }
+  .hub-joint,
+  .hub-pulse {
+    fill: var(--tone);
+  }
+  .hub-pulse {
+    filter: drop-shadow(0 0 5px var(--tone));
+  }
+  .hub-spin {
+    stroke-width: 2;
+    stroke-dasharray: 3 9;
+    stroke-linecap: round;
+  }
+  .hub-core {
+    fill: var(--card);
+    stroke-width: 4;
+  }
+  .hub-title {
+    fill: var(--fg);
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 700;
+  }
+  .hub-sub {
+    fill: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hub-tile rect {
+    fill: var(--card);
+    stroke: var(--border);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--tone) 18%, transparent));
+  }
+  /* L'icône (composant Icon) hérite de cette couleur via currentColor. */
+  .hub-tile {
+    color: var(--tone);
+  }
+  .hub-label {
+    fill: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .is-static .hub-pulse {
+    display: none;
+  }
+</style>

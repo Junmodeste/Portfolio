@@ -5,6 +5,11 @@ import type { ImageMetadata } from 'astro';
 import itf2026 from '../assets/events/ivoire-tech-forum-2026.jpg';
 import metaConnect2026 from '../assets/events/meta-connect-2026.jpg';
 import cyberImmersion2026 from '../assets/events/cyber-immersion-2026.jpg';
+import imgPayslip from '../assets/projects/payslip-lens.png';
+import imgAmount from '../assets/projects/odoo-amount-to-text-fr.png';
+import imgNcc from '../assets/projects/odoo-partner-ncc.png';
+import imgOwl from '../assets/projects/odoo-owl-widgets-demo.jpg';
+import imgSnippets from '../assets/projects/odoo-snippets.png';
 
 export type Lang = 'fr' | 'en';
 type Text = Record<Lang, string>;
@@ -27,11 +32,15 @@ export interface Project {
   description: Text;
   tags: string[];
   featured?: boolean;
+  // Capture du projet, sinon un visuel généré avec cette icône.
+  image?: ImageMetadata;
+  cover?: string;
 }
 
 export const projects: Project[] = [
   {
     name: 'Griot-Comptoir',
+    cover: 'sparkles',
     repo: 'https://github.com/Junmodeste/Griot-Comptoir',
     featured: true,
     description: {
@@ -42,6 +51,7 @@ export const projects: Project[] = [
   },
   {
     name: 'PayslipLens',
+    image: imgPayslip,
     repo: 'https://github.com/Junmodeste/PayslipLens',
     site: 'https://payslip-lens.web.app',
     description: {
@@ -52,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     name: 'odoo-amount-to-text-fr',
+    image: imgAmount,
     repo: 'https://github.com/Junmodeste/odoo-amount-to-text-fr',
     description: {
       fr: 'Montant total en toutes lettres, en français, sur les factures, devis et reçus de paiement. Gère le FCFA (XOF).',
@@ -61,6 +72,7 @@ export const projects: Project[] = [
   },
   {
     name: 'odoo-partner-ncc',
+    image: imgNcc,
     repo: 'https://github.com/Junmodeste/odoo-partner-ncc',
     description: {
       fr: 'Identifiants ivoiriens NCC et RCCM sur les contacts, contrôlés et imprimés sur les factures PDF.',
@@ -70,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     name: 'odoo-mobile-money-statement-import',
+    cover: 'credit-card',
     repo: 'https://github.com/Junmodeste/odoo-mobile-money-statement-import',
     description: {
       fr: 'Import des exports CSV Wave comme relevés bancaires Odoo, avec option de ligne de frais séparée pour le rapprochement.',
@@ -79,6 +92,7 @@ export const projects: Project[] = [
   },
   {
     name: 'odoo-module-generator',
+    cover: 'terminal',
     repo: 'https://github.com/Junmodeste/odoo-module-generator',
     description: {
       fr: "CLI `odoo-gen` : un squelette de module Odoo 17, 18, 19 ou 20 complet et testé en une commande.",
@@ -88,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     name: 'odoo-owl-widgets-demo',
+    image: imgOwl,
     repo: 'https://github.com/Junmodeste/odoo-owl-widgets-demo',
     description: {
       fr: 'Widgets de champ OWL pédagogiques (compteur, badge de statut), commentés en français et testés (hoot, QUnit en 17).',
@@ -97,6 +112,7 @@ export const projects: Project[] = [
   },
   {
     name: 'odoo-snippets',
+    image: imgSnippets,
     repo: 'https://github.com/Junmodeste/odoo-snippets',
     description: {
       fr: 'Aide-mémoire Odoo 17, 18, 19 et 20 commenté en français, sous forme de module installable et testé.',
@@ -106,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Divine Providence de Daloa',
+    cover: 'graduation-cap',
     repo: '',
     site: 'https://www.divine-providence-daloa.com/',
     description: {
@@ -116,6 +133,7 @@ export const projects: Project[] = [
   },
   {
     name: 'odoo-docker-quickstart',
+    cover: 'package',
     repo: 'https://github.com/Junmodeste/odoo-docker-quickstart',
     description: {
       fr: 'Odoo 17, 18, 19 ou 20 et PostgreSQL 16 avec Docker Compose, prêts en une commande.',
@@ -317,8 +335,9 @@ export const ui = {
       { title: 'Assistance sur contrat', text: 'Questions, corrections et paramétrage sur mesure après la mise en service.' },
     ],
     offerCta: 'Parlons de votre projet',
-    flowSteps: ['Devis', 'Commande', 'Livraison', 'Facture', 'Paiement'],
-    flowLabel: 'Animation : le parcours d’une vente dans Odoo, du devis au paiement.',
+    hubModules: ['RH', 'Ventes', 'Achats', 'Comptabilité', 'Opérations', 'Analyse', 'Stock', 'CRM'],
+    hubCenter: 'Mise en place',
+    hubLabel: 'Schéma animé : les applications Odoo (RH, ventes, achats, comptabilité, opérations, analyse, stock, CRM) reliées à une seule base.',
     certificationsTitle: 'Certifications',
     location: 'Abidjan, Côte d’Ivoire',
     contactTitle: 'Travaillons ensemble',
@@ -389,8 +408,9 @@ export const ui = {
       { title: 'Support contract', text: 'Questions, fixes and custom configuration after go-live.' },
     ],
     offerCta: "Let's talk about your project",
-    flowSteps: ['Quotation', 'Sales order', 'Delivery', 'Invoice', 'Payment'],
-    flowLabel: 'Animation: the journey of a sale in Odoo, from quotation to payment.',
+    hubModules: ['HR', 'Sales', 'Purchase', 'Accounting', 'Operations', 'Analytics', 'Inventory', 'CRM'],
+    hubCenter: 'Implementation',
+    hubLabel: 'Animated diagram: Odoo apps (HR, sales, purchase, accounting, operations, analytics, inventory, CRM) connected to one database.',
     certificationsTitle: 'Certifications',
     location: 'Abidjan, Côte d’Ivoire',
     contactTitle: "Let's work together",
