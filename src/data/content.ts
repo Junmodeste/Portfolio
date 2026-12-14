@@ -5,6 +5,8 @@ import type { ImageMetadata } from 'astro';
 import itf2026 from '../assets/events/ivoire-tech-forum-2026.jpg';
 import metaConnect2026 from '../assets/events/meta-connect-2026.jpg';
 import cyberImmersion2026 from '../assets/events/cyber-immersion-2026.jpg';
+import logoThalys from '../assets/logos/thalys.jpg';
+import logoIit from '../assets/logos/iit.jpg';
 import imgPayslip from '../assets/projects/payslip-lens.png';
 import imgAmount from '../assets/projects/odoo-amount-to-text-fr.png';
 import imgNcc from '../assets/projects/odoo-partner-ncc.png';
@@ -148,7 +150,8 @@ export const projects: Project[] = [
 export interface Job {
   org: string;
   city: string;
-  // Initiales affichées dans la pastille à la place d'un logo.
+  // Logo de l'entreprise, sinon ses initiales dans une pastille.
+  logo?: ImageMetadata;
   initials: string;
   role: Text;
   // Postes précédents dans la même structure, affichés en petites étiquettes.
@@ -160,6 +163,7 @@ export const jobs: Job[] = [
   {
     org: 'Thalys Conseil & Associés',
     city: 'Abidjan',
+    logo: logoThalys,
     initials: 'TC',
     role: { fr: 'Ingénieur logiciel, solutions Odoo du cadrage à la production', en: 'Software engineer, Odoo solutions from scoping to production' },
     earlier: [
@@ -182,6 +186,7 @@ export const jobs: Job[] = [
   {
     org: 'Institut Ivoirien de Technologie',
     city: 'Abidjan',
+    logo: logoIit,
     initials: 'IIT',
     role: { fr: 'Stage développeur, premiers modules Odoo', en: 'Developer intern, first Odoo modules' },
     period: { fr: '2022', en: '2022' },
@@ -202,12 +207,14 @@ export const certifications: Certification[] = [
 export interface Degree {
   title: Text;
   school: string;
+  logo?: ImageMetadata;
   period: Text;
 }
 export const education: Degree[] = [
   {
     title: { fr: 'Master Computer Science', en: 'Master’s in Computer Science' },
     school: 'Institut Ivoirien de Technologie',
+    logo: logoIit,
     period: { fr: '2024 – 2026', en: '2024 – 2026' },
   },
   {
@@ -218,6 +225,7 @@ export const education: Degree[] = [
   {
     title: { fr: 'Licence Computer Science', en: 'Bachelor’s in Computer Science' },
     school: 'Institut Ivoirien de Technologie',
+    logo: logoIit,
     period: { fr: '2021 – 2024', en: '2021 – 2024' },
   },
 ];
