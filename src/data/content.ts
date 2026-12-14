@@ -162,6 +162,16 @@ export const earlySteps: Text = {
   en: 'Before that: internships at Ivoirephoenix (PHP back end, 2024) and Institut Ivoirien de Technologie (first Odoo modules in Python, 2022).',
 };
 
+export interface Certification {
+  name: string;
+  issuer: string;
+}
+// Certifications du CV.
+export const certifications: Certification[] = [
+  { name: 'Google AI Essentials', issuer: 'Google' },
+  { name: 'Open Agent Hackathon 2026', issuer: 'Hackathon' },
+];
+
 export interface Degree {
   year: string;
   title: Text;
@@ -259,8 +269,6 @@ export const ui = {
     cvLabel: 'Mon CV (PDF)',
     pitch:
       "Je conçois des modules Odoo, des outils et des agents IA pour les consultants, intégrateurs et PME d'Afrique de l'Ouest francophone.",
-    ctaProjects: 'Voir les projets',
-    ctaContact: 'Me contacter',
     projectsTitle: 'Projets',
     projectsIntro: 'Code ouvert, testé, documenté en français et en anglais.',
     featured: 'Projet phare',
@@ -309,6 +317,9 @@ export const ui = {
       { title: 'Assistance sur contrat', text: 'Questions, corrections et paramétrage sur mesure après la mise en service.' },
     ],
     offerCta: 'Parlons de votre projet',
+    flowSteps: ['Devis', 'Commande', 'Livraison', 'Facture', 'Paiement'],
+    flowLabel: 'Animation : le parcours d’une vente dans Odoo, du devis au paiement.',
+    certificationsTitle: 'Certifications',
     location: 'Abidjan, Côte d’Ivoire',
     contactTitle: 'Travaillons ensemble',
     contactText:
@@ -330,8 +341,6 @@ export const ui = {
     cvLabel: 'My CV (PDF, French)',
     pitch:
       'I build Odoo modules, tools and AI agents for consultants, integrators and small businesses in French-speaking West Africa.',
-    ctaProjects: 'See projects',
-    ctaContact: 'Get in touch',
     projectsTitle: 'Projects',
     projectsIntro: 'Open, tested code, documented in French and English.',
     featured: 'Featured project',
@@ -380,6 +389,9 @@ export const ui = {
       { title: 'Support contract', text: 'Questions, fixes and custom configuration after go-live.' },
     ],
     offerCta: "Let's talk about your project",
+    flowSteps: ['Quotation', 'Sales order', 'Delivery', 'Invoice', 'Payment'],
+    flowLabel: 'Animation: the journey of a sale in Odoo, from quotation to payment.',
+    certificationsTitle: 'Certifications',
     location: 'Abidjan, Côte d’Ivoire',
     contactTitle: "Let's work together",
     contactText: 'Need an Odoo project, a localization or an automation? Write to me, I answer quickly.',

@@ -1,0 +1,144 @@
+---
+// Parcours d'une vente dans Odoo : un point avance de l'étape « Devis » à « Paiement »
+// et chaque étape s'allume quand il l'atteint. Tout est animé en SMIL (une seule horloge),
+// pour que le point, le trait et les étapes restent synchronisés.
+interface Props {
+  steps: readonly string[];
+  label: string;
+}
+const { steps, label } = Astro.props;
+
+// Positions des 5 étapes : 3 en haut, 2 en bas (retour vers la gauche).
+const nodes = [
+  { x: 80, y: 60 },
+  { x: 240, y: 60 },
+  { x: 400, y: 60 },
+  { x: 400, y: 180 },
+  { x: 240, y: 180 },
+];
+const path = nodes.map((n, i) => `${i ? 'L' : 'M'}${n.x} ${n.y}`).join(' ');
+
+// Le point parcourt le chemin pendant 80 % du cycle, puis marque une pause.
+const CYCLE = 7;
+const TRAVEL = 0.8;
+const lengths = nodes.slice(1).map((n, i) => Math.hypot(n.x - nodes[i].x, n.y - nodes[i].y));
+const total = lengths.reduce((a, b) => a + b, 0);
+let walked = 0;
+// Moment (fraction du cycle) où le point atteint chaque étape.
+const reach = nodes.map((_, i) => {
+  if (i) walked += lengths[i - 1];
+  return (walked / total) * TRAVEL;
+});
+// Une étape reste allumée de son arrivée jusqu'à la fin du trajet, puis tout s'éteint ensemble.
+const r = (n: number) => n.toFixed(3);
+const glow = (t: number) => ({
+  values: t === 0 ? '1;1;0;0' : '0;0;1;1;0;0',
+  keyTimes: t === 0 ? `0;${r(TRAVEL + 0.1)};${r(TRAVEL + 0.15)};1` : `0;${r(t - 0.001)};${r(t)};${r(TRAVEL + 0.1)};${r(TRAVEL + 0.15)};1`,
+});
+---
+
+<figure class="sales-flow m-0">
+  <svg viewBox="0 0 480 240" role="img" aria-label={label} class="h-auto w-full">
+    <path d={path} class="flow-track" fill="none" />
+    <path d={path} class="flow-line" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0">
+      <animate
+        attributeName="stroke-dashoffset"
+        dur={`${CYCLE}s`}
+        repeatCount="indefinite"
+        values="100;0;0;100"
+        keyTimes={`0;${TRAVEL};${r(TRAVEL + 0.15)};1`}
+      />
+    </path>
+    {
+      nodes.map((n, i) => {
+        const g = glow(reach[i]);
+        return (
+          <g>
+            <rect class="flow-node" x={n.x - 68} y={n.y - 24} width="136" height="48" rx="14" />
+            <rect class="flow-node-on" x={n.x - 68} y={n.y - 24} width="136" height="48" rx="14">
+              <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values={g.values} keyTimes={g.keyTimes} calcMode="discrete" />
+            </rect>
+            <text class="flow-label" x={n.x} y={n.y + 6} text-anchor="middle">
+              {steps[i]}
+            </text>
+            <text class="flow-label-on" x={n.x} y={n.y + 6} text-anchor="middle">
+              {steps[i]}
+              <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values={g.values} keyTimes={g.keyTimes} calcMode="discrete" />
+            </text>
+          </g>
+        );
+      })
+    }
+    <circle r="7" class="flow-dot">
+      <animateMotion
+        dur={`${CYCLE}s`}
+        repeatCount="indefinite"
+        path={path}
+        keyPoints="0;1;1"
+        keyTimes={`0;${TRAVEL};1`}
+        calcMode="linear"
+      />
+    </circle>
+  </svg>
+</figure>
+
+<script>
+  // Mouvement réduit : on fige l'animation en fin de trajet, toutes les étapes allumées.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<SVGSVGElement>('.sales-flow svg').forEach((svg) => {
+      svg.pauseAnimations();
+      svg.closest('.sales-flow')?.classList.add('is-static');
+    });
+  }
+</script>
+
+<style>
+  .flow-track {
+    stroke: var(--border);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .flow-line {
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .flow-node {
+    fill: var(--card);
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+  .flow-node-on {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    opacity: 0;
+  }
+  .flow-label,
+  .flow-label-on {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .flow-label {
+    fill: var(--muted);
+  }
+  .flow-label-on {
+    fill: var(--accent);
+    opacity: 0;
+  }
+  .flow-dot {
+    fill: var(--accent);
+    filter: drop-shadow(0 0 6px var(--accent));
+  }
+  .is-static .flow-node-on,
+  .is-static .flow-label-on {
+    opacity: 1 !important;
+  }
+  .is-static .flow-line {
+    stroke-dashoffset: 0 !important;
+  }
+  .is-static .flow-dot {
+    display: none;
+  }
+</style>

@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import photo from '../assets/photo.jpg';
-import { profile, projects, career, earlySteps, education, events, ui, type Lang } from '../data/content';
+import SalesFlow from './SalesFlow.astro';
+import { profile, projects, career, earlySteps, education, certifications, events, ui, type Lang } from '../data/content';
 
 interface Props {
   lang: Lang;
@@ -18,33 +19,21 @@ const section = 'mx-auto max-w-6xl px-4 sm:px-6';
 const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
 ---
 
-<section class={`${section} grid items-center gap-10 pt-12 pb-20 sm:pt-20 sm:pb-28 md:grid-cols-[1fr_auto]`}>
-  <Image
-    src={photo}
-    alt={profile.name}
-    widths={[160, 320, 400]}
-    sizes="(min-width: 768px) 288px, 128px"
-    loading="eager"
-    class="size-32 rounded-full object-cover ring-4 ring-accent-soft md:order-last md:size-72"
-  />
-  <div>
-  <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-sm text-muted">
-    <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
-    {t.role}
-  </p>
-  <h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">{profile.name}</h1>
-  <p class="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{t.pitch}</p>
-  <div class="mt-8 flex flex-wrap gap-3">
-    <a
-      href="#projets"
-      class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent transition-opacity duration-200 hover:opacity-90"
-      >{t.ctaProjects}</a
-    >
-    <a
-      href="#contact"
-      class="inline-flex min-h-11 items-center rounded-lg border border-line bg-card px-5 font-semibold transition-colors duration-200 hover:border-accent"
-      >{t.ctaContact}</a
-    >
+<section class={`${section} pt-12 pb-8 sm:pt-16`}>
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+    <Image
+      src={photo}
+      alt={profile.name}
+      widths={[96, 192]}
+      sizes="96px"
+      loading="eager"
+      class="size-24 shrink-0 rounded-full object-cover ring-4 ring-accent-soft"
+    />
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{profile.name}</h1>
+      <p class="mt-1 font-semibold text-accent">{t.role}</p>
+      <p class="mt-2 max-w-2xl text-muted">{t.pitch}</p>
+    </div>
   </div>
   <ul class="mt-6 flex flex-wrap items-center gap-1" aria-label={t.socialLabel}>
     {
@@ -79,38 +68,39 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
       </a>
     </li>
   </ul>
-  </div>
 </section>
 
 <section class={`${section} pb-8`} aria-labelledby="offre-title">
-  <div class="reveal grid gap-8 rounded-2xl border border-line bg-card p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-    <div>
-      <p class="text-sm font-semibold text-accent">{t.offerKicker}</p>
-      <h2 id="offre-title" class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{t.offerTitle}</h2>
-      <p class="mt-4 text-muted">{t.offerText}</p>
-      <a
-        href="#contact"
-        class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 font-semibold text-on-accent transition-opacity duration-200 hover:opacity-90"
-      >
-        {t.offerCta}
-        <Icon name="arrow-right" class="size-4" />
-      </a>
+  <div class="relative overflow-hidden rounded-2xl border border-line bg-card p-6 sm:p-10">
+    <!-- Grille discrète en fond, façon tableau de bord. -->
+    <div class="card-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+      <div>
+        <p class="text-sm font-semibold text-accent">{t.offerKicker}</p>
+        <h2 id="offre-title" class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{t.offerTitle}</h2>
+        <p class="mt-4 text-muted">{t.offerText}</p>
+        <a
+          href="#contact"
+          class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 font-semibold text-on-accent transition-opacity duration-200 hover:opacity-90"
+        >
+          {t.offerCta}
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+        <ol class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+          {
+            t.offerSteps.map((step, i) => (
+              <li class="inline-flex items-center gap-2" title={step.text}>
+                <span class="grid size-6 place-items-center rounded-full bg-accent-soft text-xs font-bold text-accent" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {step.title}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <SalesFlow steps={t.flowSteps} label={t.flowLabel} />
     </div>
-    <ol class="space-y-3">
-      {
-        t.offerSteps.map((step, i) => (
-          <li class="flex gap-4 rounded-xl bg-accent-soft p-4">
-            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent font-display text-sm font-bold text-on-accent" aria-hidden="true">
-              {i + 1}
-            </span>
-            <div>
-              <h3 class="font-semibold">{step.title}</h3>
-              <p class="text-sm text-muted">{step.text}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
   </div>
 </section>
 
@@ -243,6 +233,23 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
           <h4 class="mt-2 font-semibold">{d.title[lang]}</h4>
           <p class="text-sm text-muted">{d.school}</p>
           <p class="mt-3 text-sm">{d.note[lang]}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="reveal mt-14 mb-6 text-xl font-semibold">{t.certificationsTitle}</h3>
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {
+      certifications.map((c) => (
+        <li class="reveal flex items-center gap-4 rounded-2xl border border-line bg-card p-5">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+            <Icon name="award" />
+          </span>
+          <div>
+            <h4 class="font-semibold">{c.name}</h4>
+            <p class="text-sm text-muted">{c.issuer}</p>
+          </div>
         </li>
       ))
     }

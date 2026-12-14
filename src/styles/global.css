@@ -84,3 +84,13 @@
     scroll-behavior: auto;
   }
 }
+
+/* Grille fine en fond de la carte principale, qui s'estompe vers la gauche. */
+.card-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+  mask-image: linear-gradient(to left, black, transparent 70%);
+}
