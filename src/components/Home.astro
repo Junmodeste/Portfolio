@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import photo from '../assets/photo.jpg';
 import ErpHub from './ErpHub.astro';
 import OfferSteps from './OfferSteps.astro';
-import { profile, projects, career, earlySteps, education, certifications, events, ui, type Lang } from '../data/content';
+import { profile, projects, jobs, education, certifications, events, ui, type Lang } from '../data/content';
 
 interface Props {
   lang: Lang;
@@ -40,6 +40,7 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
         [
           { href: profile.linkedin, icon: 'linkedin', label: 'LinkedIn' },
           { href: profile.github, icon: 'github', label: 'GitHub' },
+          { href: profile.tiktok, icon: 'tiktok', label: 'TikTok' },
           { href: `mailto:${profile.email}`, icon: 'mail', label: 'Email' },
         ]
           .filter((l) => l.href)
@@ -186,60 +187,51 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
   </ul>
 </section>
 
-<section id="parcours" class={`${section} py-16`} aria-labelledby="parcours-title">
-  <h2 id="parcours-title" class="reveal mb-10 text-3xl font-semibold tracking-tight">{t.experienceTitle}</h2>
+<section id="experience" class={`${section} py-16`} aria-labelledby="experience-title">
+  <h2 id="experience-title" class="reveal mb-10 text-3xl font-semibold tracking-tight">{t.experienceTitle}</h2>
 
-  <article class="reveal rounded-2xl border border-line bg-card p-6 sm:p-8">
-    <p class="text-sm text-muted">{career.period[lang]} · {career.city}</p>
-    <h3 class="mt-1 text-2xl font-semibold">{career.org}</h3>
-
-    <ol class="mt-5 flex flex-wrap items-center gap-2 text-sm" aria-label={t.experienceTitle}>
-      {
-        career.steps.map((step, i) => {
-          const last = i === career.steps.length - 1;
-          return (
-            <li class="flex items-center gap-2">
-              <span
-                class:list={[
-                  'rounded-full px-3 py-1 font-semibold',
-                  last ? 'bg-accent text-on-accent' : 'border border-line text-muted',
-                ]}
-              >
-                {step[lang]}
-                {last && <span class="sr-only"> ({t.current})</span>}
-              </span>
-              {!last && <Icon name="arrow-right" class="size-4 text-muted" />}
-            </li>
-          );
-        })
-      }
-    </ol>
-
-    <p class="mt-5 max-w-3xl text-muted">{career.story[lang]}</p>
-
-    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-      {
-        career.highlights.map((h) => (
-          <li class="flex gap-3 rounded-xl bg-accent-soft p-4 text-sm">
-            <Icon name="check" class="mt-0.5 size-4 shrink-0 text-accent" />
-            {h[lang]}
-          </li>
-        ))
-      }
-    </ul>
-  </article>
-
-  <p class="reveal mt-4 text-sm text-muted">{earlySteps[lang]}</p>
+  <ol class="space-y-6">
+    {
+      jobs.map((job) => (
+        <li class="reveal rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <h3 class="text-xl font-semibold">
+            {job.org}
+            <span class="font-normal text-muted">, {job.city}</span>
+          </h3>
+          <ol class="mt-5 space-y-6 border-l-2 border-accent-soft pl-5">
+            {job.roles.map((role) => (
+              <li class="relative">
+                <span class="absolute top-2 -left-[27px] size-3 rounded-full border-2 border-card bg-accent" aria-hidden="true" />
+                <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h4 class="font-semibold">{role.title[lang]}</h4>
+                  <p class="text-sm text-muted italic">{role.period[lang]}</p>
+                </div>
+                <ul class="mt-2 space-y-1 text-sm text-muted">
+                  {role.points.map((pt) => (
+                    <li class="flex gap-2">
+                      <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      {pt[lang]}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))
+    }
+  </ol>
 
   <h3 class="reveal mt-14 mb-6 text-xl font-semibold">{t.educationTitle}</h3>
-  <ul class="grid gap-6 sm:grid-cols-3">
+  <ul class="reveal divide-y divide-line rounded-2xl border border-line bg-card">
     {
       education.map((d) => (
-        <li class="reveal rounded-2xl border border-line bg-card p-6">
-          <p class="font-display text-3xl font-bold text-accent">{d.year}</p>
-          <h4 class="mt-2 font-semibold">{d.title[lang]}</h4>
-          <p class="text-sm text-muted">{d.school}</p>
-          <p class="mt-3 text-sm">{d.note[lang]}</p>
+        <li class="flex flex-col gap-1 p-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <div>
+            <h4 class="font-semibold">{d.title[lang]}</h4>
+            <p class="text-sm text-muted">{d.school}</p>
+          </div>
+          <p class="text-sm text-muted italic sm:shrink-0">{d.period[lang]}</p>
         </li>
       ))
     }
@@ -364,6 +356,17 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
           >
             <Icon name="linkedin" class="size-5" />
             LinkedIn
+          </a>
+        )
+      }
+      {
+        profile.tiktok && (
+          <a
+            href={profile.tiktok}
+            class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-current/40 px-5 font-semibold transition-colors duration-200 hover:bg-white/10"
+          >
+            <Icon name="tiktok" class="size-5" />
+            TikTok
           </a>
         )
       }

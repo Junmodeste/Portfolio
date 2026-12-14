@@ -20,6 +20,7 @@ export const profile = {
   email: 'modestekoffi005@gmail.com',
   // Laisser vide pour masquer le lien.
   linkedin: 'https://www.linkedin.com/in/modeste-koffi-odoo/',
+  tiktok: 'https://www.tiktok.com/@modeste_jun',
   // CV en PDF, servi depuis public/.
   cv: '/cv-modeste-junior-koffi.pdf',
 };
@@ -143,42 +144,85 @@ export const projects: Project[] = [
   },
 ];
 
-// Parcours : raconté comme une progression, pas comme une liste de postes.
-export interface Career {
+// Expérience : reprend le CV, une entreprise puis ses postes, du plus récent au plus ancien.
+export interface Role {
+  title: Text;
   period: Text;
+  points: Text[];
+}
+export interface Job {
   org: string;
   city: string;
-  // Étapes successives dans la même structure, de la plus ancienne à l'actuelle.
-  steps: Text[];
-  story: Text;
-  highlights: Text[];
+  roles: Role[];
 }
-export const career: Career = {
-  period: { fr: 'Depuis oct. 2024', en: 'Since Oct 2024' },
-  org: 'Thalys Conseil & Associés',
-  city: 'Abidjan',
-  steps: [
-    { fr: 'Stagiaire', en: 'Intern' },
-    { fr: 'Ingénieur junior', en: 'Junior engineer' },
-    { fr: 'Ingénieur logiciel', en: 'Software engineer' },
-  ],
-  story: {
-    fr: 'Entré en stage, aujourd’hui ingénieur logiciel : je mets Odoo en production chez les clients du cabinet, de l’installation au module sur mesure.',
-    en: 'Started as an intern, now a software engineer: I put Odoo into production for the firm’s clients, from installation to custom modules.',
+export const jobs: Job[] = [
+  {
+    org: 'Thalys Conseil & Associés',
+    city: 'Abidjan',
+    roles: [
+      {
+        title: { fr: 'Ingénieur logiciel', en: 'Software Engineer' },
+        period: { fr: 'mai 2026 – aujourd’hui', en: 'May 2026 – present' },
+        points: [
+          { fr: 'Mise en place de solutions Odoo du cadrage à la production', en: 'Odoo solutions delivered from scoping to production' },
+          { fr: 'Analyse des besoins et paramétrage des applications Odoo', en: 'Needs analysis and configuration of Odoo apps' },
+          { fr: 'Modules et contrôleurs Odoo sur mesure', en: 'Custom Odoo modules and controllers' },
+          { fr: 'Déploiement de serveurs Odoo et PostgreSQL avec Docker', en: 'Odoo and PostgreSQL servers deployed with Docker' },
+          { fr: 'Intégrations API et automatisation des tâches récurrentes', en: 'API integrations and automation of recurring tasks' },
+        ],
+      },
+      {
+        title: { fr: 'Ingénieur logiciel junior', en: 'Junior Software Engineer' },
+        period: { fr: 'nov. 2025 – avr. 2026', en: 'Nov 2025 – Apr 2026' },
+        points: [
+          {
+            fr: 'Déploiement d’Odoo chez des entreprises clientes : installation, configuration, mise en production, suivi',
+            en: 'Odoo rollouts for client companies: installation, configuration, go-live, follow-up',
+          },
+          { fr: 'Paramétrage selon les besoins de chaque client et formation des utilisateurs', en: 'Configuration for each client’s needs and user training' },
+        ],
+      },
+      {
+        title: { fr: 'Développeur Odoo (stage)', en: 'Odoo Developer (internship)' },
+        period: { fr: 'oct. 2024 – oct. 2025', en: 'Oct 2024 – Oct 2025' },
+        points: [
+          {
+            fr: 'Stock multi-entrepôts, actions automatisées, adaptation de modules, intégration de la paie',
+            en: 'Multi-warehouse inventory, automated actions, module customization, payroll integration',
+          },
+        ],
+      },
+    ],
   },
-  highlights: [
-    { fr: 'Bases Odoo déployées et paramétrées pour des entreprises clientes', en: 'Odoo databases rolled out and configured for client companies' },
-    { fr: 'Modules et contrôleurs sur mesure selon les processus métier', en: 'Custom modules and controllers built around business processes' },
-    { fr: 'Stock multi-entrepôts, actions automatisées, intégration de la paie', en: 'Multi-warehouse inventory, automated actions, payroll integration' },
-    { fr: 'Serveurs Odoo et PostgreSQL sous Docker, intégrations API', en: 'Odoo and PostgreSQL servers on Docker, API integrations' },
-  ],
-};
-
-// Premiers pas, résumés en une ligne sous le parcours principal.
-export const earlySteps: Text = {
-  fr: 'Avant : stages chez Ivoirephoenix (back-end PHP, 2024) et à l’Institut Ivoirien de Technologie (premiers modules Odoo en Python, 2022).',
-  en: 'Before that: internships at Ivoirephoenix (PHP back end, 2024) and Institut Ivoirien de Technologie (first Odoo modules in Python, 2022).',
-};
+  {
+    org: 'Ivoirephoenix',
+    city: 'Grand-Bassam',
+    roles: [
+      {
+        title: { fr: 'Développeur logiciel junior', en: 'Junior Software Developer' },
+        period: { fr: 'août 2024 – oct. 2024', en: 'Aug 2024 – Oct 2024' },
+        points: [
+          { fr: 'Système de gestion scolaire : API REST avec Django, interfaces avec Angular', en: 'School management system: REST API with Django, Angular front end' },
+          { fr: 'Plateforme de streaming de films africains : participation au front-end et au back-end', en: 'African film streaming platform: worked on front end and back end' },
+        ],
+      },
+    ],
+  },
+  {
+    org: 'Institut Ivoirien de Technologie',
+    city: 'Abidjan',
+    roles: [
+      {
+        title: { fr: 'Développeur logiciel junior (stage)', en: 'Junior Software Developer (internship)' },
+        period: { fr: 'juil. 2022 – août 2022', en: 'Jul 2022 – Aug 2022' },
+        points: [
+          { fr: 'Premiers scripts Python, installation d’Odoo', en: 'First Python scripts, Odoo installation' },
+          { fr: 'Modules Odoo : gestion immobilière, points de vente Mobile Money', en: 'Odoo modules: real estate management, Mobile Money points of sale' },
+        ],
+      },
+    ],
+  },
+];
 
 export interface Certification {
   name: string;
@@ -190,30 +234,27 @@ export const certifications: Certification[] = [
   { name: 'Open Agent Hackathon 2026', issuer: 'Hackathon' },
 ];
 
+// Formation : comme dans le CV.
 export interface Degree {
-  year: string;
   title: Text;
   school: string;
-  note: Text;
+  period: Text;
 }
 export const education: Degree[] = [
   {
-    year: '2026',
-    title: { fr: 'Master en informatique', en: "Master's in Computer Science" },
+    title: { fr: 'Master Computer Science', en: 'Master’s in Computer Science' },
     school: 'Institut Ivoirien de Technologie',
-    note: { fr: 'Mention Très Bien · vice-président des Alumni', en: 'Highest honours · Alumni Association vice-president' },
+    period: { fr: '2024 – 2026', en: '2024 – 2026' },
   },
   {
-    year: '2024',
-    title: { fr: 'Licence en informatique', en: "Bachelor's in Computer Science" },
-    school: 'Institut Ivoirien de Technologie',
-    note: { fr: 'Vice-président du Club informatique', en: 'Computer Club vice-president' },
+    title: { fr: 'Séjour d’études', en: 'Study abroad' },
+    school: 'Sun Moon University (Corée du Sud)',
+    period: { fr: 'sept. – déc. 2023', en: 'Sep – Dec 2023' },
   },
   {
-    year: '2023',
-    title: { fr: 'Échange universitaire (5 mois)', en: 'University exchange (5 months)' },
-    school: 'Sun Moon University, Corée du Sud',
-    note: { fr: 'React et React Native', en: 'React and React Native' },
+    title: { fr: 'Licence Computer Science', en: 'Bachelor’s in Computer Science' },
+    school: 'Institut Ivoirien de Technologie',
+    period: { fr: '2021 – 2024', en: '2021 – 2024' },
   },
 ];
 
@@ -279,7 +320,7 @@ export const ui = {
     metaDescription:
       "Développeur Odoo : modules, outils et agents IA pour les consultants, intégrateurs et PME d'Afrique de l'Ouest francophone.",
     skip: 'Aller au contenu',
-    nav: { projects: 'Projets', expertise: 'Expertise', experience: 'Parcours', events: 'Événements', contact: 'Contact' },
+    nav: { projects: 'Projets', expertise: 'Expertise', experience: 'Expérience', events: 'Événements', contact: 'Contact' },
     themeToggle: 'Changer de thème',
     langSwitch: 'English',
     langSwitchLabel: 'Read this site in English',
@@ -321,9 +362,8 @@ export const ui = {
         text: 'Docker, intégration continue GitHub Actions et générateur de modules pour livrer vite et sans régression.',
       },
     ],
-    experienceTitle: 'Parcours',
+    experienceTitle: 'Expérience',
     educationTitle: 'Formation',
-    current: 'Aujourd’hui',
     eventsTitle: 'Événements tech',
     eventsIntro: 'Conférences et rencontres tech auxquelles je participe.',
     socialLabel: 'Me retrouver',
@@ -351,7 +391,7 @@ export const ui = {
     metaDescription:
       'Odoo developer: modules, tools and AI agents for Odoo consultants, integrators and small businesses in French-speaking West Africa.',
     skip: 'Skip to content',
-    nav: { projects: 'Projects', expertise: 'Expertise', experience: 'Background', events: 'Events', contact: 'Contact' },
+    nav: { projects: 'Projects', expertise: 'Expertise', experience: 'Experience', events: 'Events', contact: 'Contact' },
     themeToggle: 'Toggle theme',
     langSwitch: 'Français',
     langSwitchLabel: 'Lire ce site en français',
@@ -393,9 +433,8 @@ export const ui = {
         text: 'Docker, GitHub Actions CI and a module generator to ship fast without regressions.',
       },
     ],
-    experienceTitle: 'Background',
+    experienceTitle: 'Experience',
     educationTitle: 'Education',
-    current: 'Today',
     eventsTitle: 'Tech events',
     eventsIntro: 'Tech conferences and gatherings I take part in.',
     socialLabel: 'Find me on',
