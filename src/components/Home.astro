@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import photo from '../assets/photo.jpg';
 import ErpHub from './ErpHub.astro';
 import OfferSteps from './OfferSteps.astro';
-import { profile, projects, jobs, education, certifications, events, ui, type Lang } from '../data/content';
+import { profile, projects, jobs, certifications, events, ui, type Lang } from '../data/content';
 
 interface Props {
   lang: Lang;
@@ -218,30 +218,6 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
                 {job.note?.[lang]}
               </p>
             )}
-          </div>
-        </li>
-      ))
-    }
-  </ul>
-
-  <h3 class="reveal mt-14 mb-6 text-xl font-semibold">{t.educationTitle}</h3>
-  <ul class="reveal divide-y divide-line border-y border-line">
-    {
-      education.map((d) => (
-        <li class="flex gap-4 py-5">
-          {d.logo ? (
-            <Image src={d.logo} alt="" widths={[48, 96]} sizes="48px" class="size-12 shrink-0 rounded-xl border border-line bg-white object-contain p-1.5" />
-          ) : (
-            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent" aria-hidden="true">
-              <Icon name="graduation-cap" class="size-5" />
-            </span>
-          )}
-          <div class="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
-            <div>
-              <h4 class="text-lg font-semibold">{d.title[lang]}</h4>
-              <p class="text-muted">{d.school}</p>
-            </div>
-            <p class="text-sm text-muted sm:shrink-0">{d.period[lang]}</p>
           </div>
         </li>
       ))

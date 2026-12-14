@@ -203,33 +203,6 @@ export const certifications: Certification[] = [
   { name: 'Open Agent Hackathon 2026', issuer: 'Hackathon' },
 ];
 
-// Formation : comme dans le CV.
-export interface Degree {
-  title: Text;
-  school: string;
-  logo?: ImageMetadata;
-  period: Text;
-}
-export const education: Degree[] = [
-  {
-    title: { fr: 'Master Computer Science', en: 'Master’s in Computer Science' },
-    school: 'Institut Ivoirien de Technologie',
-    logo: logoIit,
-    period: { fr: '2024 – 2026', en: '2024 – 2026' },
-  },
-  {
-    title: { fr: 'Séjour d’études', en: 'Study abroad' },
-    school: 'Sun Moon University (Corée du Sud)',
-    period: { fr: 'sept. – déc. 2023', en: 'Sep – Dec 2023' },
-  },
-  {
-    title: { fr: 'Licence Computer Science', en: 'Bachelor’s in Computer Science' },
-    school: 'Institut Ivoirien de Technologie',
-    logo: logoIit,
-    period: { fr: '2021 – 2024', en: '2021 – 2024' },
-  },
-];
-
 // Événements tech : laisser vide pour masquer la section.
 export interface TechEvent {
   name: string;
@@ -335,7 +308,6 @@ export const ui = {
       },
     ],
     experienceTitle: 'Expérience',
-    educationTitle: 'Formation',
     eventsTitle: 'Événements tech',
     eventsIntro: 'Conférences et rencontres tech auxquelles je participe.',
     socialLabel: 'Me retrouver',
@@ -406,7 +378,6 @@ export const ui = {
       },
     ],
     experienceTitle: 'Experience',
-    educationTitle: 'Education',
     eventsTitle: 'Tech events',
     eventsIntro: 'Tech conferences and gatherings I take part in.',
     socialLabel: 'Find me on',
