@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import photo from '../assets/photo.jpg';
 import ErpHub from './ErpHub.astro';
+import OfferSteps from './OfferSteps.astro';
 import { profile, projects, career, earlySteps, education, certifications, events, ui, type Lang } from '../data/content';
 
 interface Props {
@@ -84,18 +85,7 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
           {t.offerCta}
           <Icon name="arrow-right" class="size-4" />
         </a>
-        <ol class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-          {
-            t.offerSteps.map((step, i) => (
-              <li class="inline-flex items-center gap-2" title={step.text}>
-                <span class="grid size-6 place-items-center rounded-full bg-accent-soft text-xs font-bold text-accent" aria-hidden="true">
-                  {i + 1}
-                </span>
-                {step.title}
-              </li>
-            ))
-          }
-        </ol>
+        <OfferSteps steps={t.offerSteps} />
       </div>
       <ErpHub modules={t.hubModules} center={t.hubCenter} label={t.hubLabel} />
     </div>

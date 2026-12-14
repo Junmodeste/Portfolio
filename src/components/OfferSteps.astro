@@ -1,0 +1,132 @@
+---
+// Mini schéma animé des 3 étapes de l'offre : chaque étape s'allume à son tour,
+// le trait qui la relie à la suivante se remplit, puis le cycle recommence.
+// Tout est en CSS sur une même durée, sans décalage, pour rester synchronisé.
+import Icon from './Icon.astro';
+
+interface Props {
+  steps: readonly { title: string; text: string }[];
+}
+const { steps } = Astro.props;
+const icons = ['package', 'users', 'wrench'];
+---
+
+<ol class="offer-steps mt-8 grid grid-cols-3 gap-2">
+  {
+    steps.map((step, i) => (
+      <li class={`step step-${i + 1} relative flex flex-col items-center text-center`} title={step.text}>
+        {i < steps.length - 1 && (
+          <span class="link" aria-hidden="true">
+            <span class={`link-fill link-${i + 1}`} />
+          </span>
+        )}
+        <span class="badge relative grid size-12 place-items-center rounded-full border-2">
+          <Icon name={icons[i]} class="size-5" />
+          <span class="num absolute -top-1 -right-1 grid size-5 place-items-center rounded-full text-[11px] font-bold">{i + 1}</span>
+        </span>
+        <span class="label mt-2 text-xs font-semibold sm:text-sm">{step.title}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* --lit (0 ou 1) dit si une étape est allumée ; les couleurs en découlent. */
+  @property --lit {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  .offer-steps {
+    --cycle: 6s;
+  }
+  .step {
+    --mix: calc(var(--lit) * 100%);
+  }
+  /* Trait entre deux étapes : du bord droit d'une pastille au bord gauche de la suivante. */
+  .link {
+    position: absolute;
+    top: 1.5rem;
+    left: calc(50% + 1.75rem);
+    width: calc(100% - 3rem);
+    height: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .link-fill {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .badge {
+    background: color-mix(in srgb, var(--accent-soft) var(--mix), var(--card));
+    border-color: color-mix(in srgb, var(--accent) var(--mix), var(--border));
+    color: color-mix(in srgb, var(--accent) var(--mix), var(--muted));
+    scale: calc(1 + var(--lit) * 0.06);
+  }
+  .num {
+    background: color-mix(in srgb, var(--accent) var(--mix), var(--border));
+    color: color-mix(in srgb, var(--on-accent) var(--mix), var(--fg));
+  }
+  .label {
+    color: color-mix(in srgb, var(--fg) var(--mix), var(--muted));
+  }
+
+  /* Cycle : étape 1 à 0 %, trait 1 de 8 à 30 %, étape 2 à 30 %, trait 2 de 38 à 60 %,
+     étape 3 à 60 %, tout reste allumé jusqu'à 88 %, puis s'éteint. */
+  .step-1 {
+    animation: on-1 var(--cycle) ease-out infinite;
+  }
+  .step-2 {
+    animation: on-2 var(--cycle) ease-out infinite;
+  }
+  .step-3 {
+    animation: on-3 var(--cycle) ease-out infinite;
+  }
+  .link-1 {
+    animation: fill-1 var(--cycle) linear infinite;
+  }
+  .link-2 {
+    animation: fill-2 var(--cycle) linear infinite;
+  }
+  @keyframes on-1 {
+    0%, 88% { --lit: 1; }
+    94%, 100% { --lit: 0; }
+  }
+  @keyframes on-2 {
+    0%, 28% { --lit: 0; }
+    32%, 88% { --lit: 1; }
+    94%, 100% { --lit: 0; }
+  }
+  @keyframes on-3 {
+    0%, 58% { --lit: 0; }
+    62%, 88% { --lit: 1; }
+    94%, 100% { --lit: 0; }
+  }
+  @keyframes fill-1 {
+    0%, 8% { transform: scaleX(0); }
+    30%, 88% { transform: scaleX(1); }
+    94%, 100% { transform: scaleX(0); }
+  }
+  @keyframes fill-2 {
+    0%, 38% { transform: scaleX(0); }
+    60%, 88% { transform: scaleX(1); }
+    94%, 100% { transform: scaleX(0); }
+  }
+
+  /* Mouvement réduit : les 3 étapes allumées, traits pleins, sans animation. */
+  @media (prefers-reduced-motion: reduce) {
+    .step,
+    .link-fill {
+      animation: none;
+    }
+    .step {
+      --lit: 1;
+    }
+    .link-fill {
+      transform: scaleX(1);
+    }
+  }
+</style>
