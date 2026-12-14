@@ -144,83 +144,47 @@ export const projects: Project[] = [
   },
 ];
 
-// Expérience : reprend le CV, une entreprise puis ses postes, du plus récent au plus ancien.
-export interface Role {
-  title: Text;
-  period: Text;
-  points: Text[];
-}
+// Expérience : une ligne par entreprise (poste actuel, étapes précédentes, dates), du plus récent au plus ancien.
 export interface Job {
   org: string;
   city: string;
-  roles: Role[];
+  // Initiales affichées dans la pastille à la place d'un logo.
+  initials: string;
+  role: Text;
+  // Postes précédents dans la même structure, affichés en petites étiquettes.
+  earlier?: Text[];
+  note?: Text;
+  period: Text;
 }
 export const jobs: Job[] = [
   {
     org: 'Thalys Conseil & Associés',
     city: 'Abidjan',
-    roles: [
-      {
-        title: { fr: 'Ingénieur logiciel', en: 'Software Engineer' },
-        period: { fr: 'mai 2026 – aujourd’hui', en: 'May 2026 – present' },
-        points: [
-          { fr: 'Mise en place de solutions Odoo du cadrage à la production', en: 'Odoo solutions delivered from scoping to production' },
-          { fr: 'Analyse des besoins et paramétrage des applications Odoo', en: 'Needs analysis and configuration of Odoo apps' },
-          { fr: 'Modules et contrôleurs Odoo sur mesure', en: 'Custom Odoo modules and controllers' },
-          { fr: 'Déploiement de serveurs Odoo et PostgreSQL avec Docker', en: 'Odoo and PostgreSQL servers deployed with Docker' },
-          { fr: 'Intégrations API et automatisation des tâches récurrentes', en: 'API integrations and automation of recurring tasks' },
-        ],
-      },
-      {
-        title: { fr: 'Ingénieur logiciel junior', en: 'Junior Software Engineer' },
-        period: { fr: 'nov. 2025 – avr. 2026', en: 'Nov 2025 – Apr 2026' },
-        points: [
-          {
-            fr: 'Déploiement d’Odoo chez des entreprises clientes : installation, configuration, mise en production, suivi',
-            en: 'Odoo rollouts for client companies: installation, configuration, go-live, follow-up',
-          },
-          { fr: 'Paramétrage selon les besoins de chaque client et formation des utilisateurs', en: 'Configuration for each client’s needs and user training' },
-        ],
-      },
-      {
-        title: { fr: 'Développeur Odoo (stage)', en: 'Odoo Developer (internship)' },
-        period: { fr: 'oct. 2024 – oct. 2025', en: 'Oct 2024 – Oct 2025' },
-        points: [
-          {
-            fr: 'Stock multi-entrepôts, actions automatisées, adaptation de modules, intégration de la paie',
-            en: 'Multi-warehouse inventory, automated actions, module customization, payroll integration',
-          },
-        ],
-      },
+    initials: 'TC',
+    role: { fr: 'Ingénieur logiciel, solutions Odoo du cadrage à la production', en: 'Software engineer, Odoo solutions from scoping to production' },
+    earlier: [
+      { fr: 'Ingénieur junior 2025–2026', en: 'Junior engineer 2025–2026' },
+      { fr: 'Stage Odoo 2024–2025', en: 'Odoo internship 2024–2025' },
     ],
+    note: {
+      fr: 'Modules sur mesure, déploiement Docker, intégrations API et formation des utilisateurs.',
+      en: 'Custom modules, Docker deployment, API integrations and user training.',
+    },
+    period: { fr: '2024 à aujourd’hui', en: '2024 to now' },
   },
   {
     org: 'Ivoirephoenix',
     city: 'Grand-Bassam',
-    roles: [
-      {
-        title: { fr: 'Développeur logiciel junior', en: 'Junior Software Developer' },
-        period: { fr: 'août 2024 – oct. 2024', en: 'Aug 2024 – Oct 2024' },
-        points: [
-          { fr: 'Système de gestion scolaire : API REST avec Django, interfaces avec Angular', en: 'School management system: REST API with Django, Angular front end' },
-          { fr: 'Plateforme de streaming de films africains : participation au front-end et au back-end', en: 'African film streaming platform: worked on front end and back end' },
-        ],
-      },
-    ],
+    initials: 'IP',
+    role: { fr: 'Développeur logiciel junior, Django et Angular', en: 'Junior software developer, Django and Angular' },
+    period: { fr: '2024', en: '2024' },
   },
   {
     org: 'Institut Ivoirien de Technologie',
     city: 'Abidjan',
-    roles: [
-      {
-        title: { fr: 'Développeur logiciel junior (stage)', en: 'Junior Software Developer (internship)' },
-        period: { fr: 'juil. 2022 – août 2022', en: 'Jul 2022 – Aug 2022' },
-        points: [
-          { fr: 'Premiers scripts Python, installation d’Odoo', en: 'First Python scripts, Odoo installation' },
-          { fr: 'Modules Odoo : gestion immobilière, points de vente Mobile Money', en: 'Odoo modules: real estate management, Mobile Money points of sale' },
-        ],
-      },
-    ],
+    initials: 'IIT',
+    role: { fr: 'Stage développeur, premiers modules Odoo', en: 'Developer intern, first Odoo modules' },
+    period: { fr: '2022', en: '2022' },
   },
 ];
 

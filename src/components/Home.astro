@@ -190,48 +190,51 @@ const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
 <section id="experience" class={`${section} py-16`} aria-labelledby="experience-title">
   <h2 id="experience-title" class="reveal mb-10 text-3xl font-semibold tracking-tight">{t.experienceTitle}</h2>
 
-  <ol class="space-y-6">
+  <ul class="reveal divide-y divide-line border-y border-line">
     {
       jobs.map((job) => (
-        <li class="reveal rounded-2xl border border-line bg-card p-6 sm:p-8">
-          <h3 class="text-xl font-semibold">
-            {job.org}
-            <span class="font-normal text-muted">, {job.city}</span>
-          </h3>
-          <ol class="mt-5 space-y-6 border-l-2 border-accent-soft pl-5">
-            {job.roles.map((role) => (
-              <li class="relative">
-                <span class="absolute top-2 -left-[27px] size-3 rounded-full border-2 border-card bg-accent" aria-hidden="true" />
-                <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h4 class="font-semibold">{role.title[lang]}</h4>
-                  <p class="text-sm text-muted italic">{role.period[lang]}</p>
-                </div>
-                <ul class="mt-2 space-y-1 text-sm text-muted">
-                  {role.points.map((pt) => (
-                    <li class="flex gap-2">
-                      <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                      {pt[lang]}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+        <li class="flex gap-4 py-5">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft font-display text-sm font-bold text-accent" aria-hidden="true">
+            {job.initials}
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 class="text-lg font-semibold">
+                {job.org}
+                <span class="font-normal text-muted">, {job.city}</span>
+              </h3>
+              <p class="text-sm text-muted sm:shrink-0">{job.period[lang]}</p>
+            </div>
+            <p class="text-muted">{job.role[lang]}</p>
+            {(job.earlier || job.note) && (
+              <p class="mt-2 text-sm text-muted">
+                {job.earlier?.map((e) => (
+                  <span class="mr-2 inline-block rounded-md bg-accent-soft px-2 py-0.5 text-xs font-semibold text-fg">{e[lang]}</span>
+                ))}
+                {job.note?.[lang]}
+              </p>
+            )}
+          </div>
         </li>
       ))
     }
-  </ol>
+  </ul>
 
   <h3 class="reveal mt-14 mb-6 text-xl font-semibold">{t.educationTitle}</h3>
-  <ul class="reveal divide-y divide-line rounded-2xl border border-line bg-card">
+  <ul class="reveal divide-y divide-line border-y border-line">
     {
       education.map((d) => (
-        <li class="flex flex-col gap-1 p-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <div>
-            <h4 class="font-semibold">{d.title[lang]}</h4>
-            <p class="text-sm text-muted">{d.school}</p>
+        <li class="flex gap-4 py-5">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent" aria-hidden="true">
+            <Icon name="graduation-cap" class="size-5" />
+          </span>
+          <div class="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+            <div>
+              <h4 class="text-lg font-semibold">{d.title[lang]}</h4>
+              <p class="text-muted">{d.school}</p>
+            </div>
+            <p class="text-sm text-muted sm:shrink-0">{d.period[lang]}</p>
           </div>
-          <p class="text-sm text-muted italic sm:shrink-0">{d.period[lang]}</p>
         </li>
       ))
     }
