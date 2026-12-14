@@ -18,77 +18,85 @@ const section = 'mx-auto max-w-6xl px-4 sm:px-6';
 const eventDays = [...Map.groupBy(events, (e) => e.day[lang])];
 ---
 
-<section class={`${section} pt-12 pb-8 sm:pt-16`}>
-  <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
-    <Image
-      src={photo}
-      alt={profile.name}
-      widths={[96, 192]}
-      sizes="96px"
-      loading="eager"
-      class="size-24 shrink-0 rounded-full object-cover ring-4 ring-accent-soft"
-    />
-    <div>
-      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{profile.name}</h1>
-      <p class="mt-1 font-semibold text-accent">{t.role}</p>
-      <p class="mt-2 max-w-2xl text-muted">{t.pitch}</p>
+<!-- Identité : photo, nom, fonction, liens et CV, en petit au-dessus du hero. -->
+<section class={`${section} pt-6`}>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <Image
+        src={photo}
+        alt={profile.name}
+        widths={[56, 112]}
+        sizes="56px"
+        loading="eager"
+        class="size-14 shrink-0 rounded-full object-cover ring-2 ring-accent-soft"
+      />
+      <div>
+        <p class="font-display font-semibold">{profile.name}</p>
+        <p class="text-sm text-muted">{t.role}</p>
+      </div>
     </div>
+    <ul class="flex flex-wrap items-center gap-1" aria-label={t.socialLabel}>
+      {
+        [
+          { href: profile.linkedin, icon: 'linkedin', label: 'LinkedIn' },
+          { href: profile.github, icon: 'github', label: 'GitHub' },
+          { href: `mailto:${profile.email}`, icon: 'mail', label: 'Email' },
+        ]
+          .filter((l) => l.href)
+          .map((l) => (
+            <li>
+              <a
+                href={l.href}
+                aria-label={l.label}
+                title={l.label}
+                class="grid size-11 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-accent-soft hover:text-accent"
+              >
+                <Icon name={l.icon} class="size-5" />
+              </a>
+            </li>
+          ))
+      }
+      <li class="ml-1">
+        <a
+          href={profile.cv}
+          download
+          type="application/pdf"
+          class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold transition-colors duration-200 hover:border-accent hover:text-accent"
+        >
+          <Icon name="download" class="size-4" />
+          {t.cvLabel}
+        </a>
+      </li>
+    </ul>
   </div>
-  <ul class="mt-6 flex flex-wrap items-center gap-1" aria-label={t.socialLabel}>
-    {
-      [
-        { href: profile.linkedin, icon: 'linkedin', label: 'LinkedIn' },
-        { href: profile.github, icon: 'github', label: 'GitHub' },
-        { href: `mailto:${profile.email}`, icon: 'mail', label: 'Email' },
-      ]
-        .filter((l) => l.href)
-        .map((l) => (
-          <li>
-            <a
-              href={l.href}
-              aria-label={l.label}
-              title={l.label}
-              class="grid size-11 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-accent-soft hover:text-accent"
-            >
-              <Icon name={l.icon} class="size-5" />
-            </a>
-          </li>
-        ))
-    }
-    <li class="ml-2">
-      <a
-        href={profile.cv}
-        download
-        type="application/pdf"
-        class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold transition-colors duration-200 hover:border-accent hover:text-accent"
-      >
-        <Icon name="download" class="size-4" />
-        {t.cvLabel}
-      </a>
-    </li>
-  </ul>
 </section>
 
-<section class={`${section} pb-8`} aria-labelledby="offre-title">
-  <div class="relative overflow-hidden rounded-2xl border border-line bg-card p-6 sm:p-10">
-    <!-- Grille discrète en fond, façon tableau de bord. -->
-    <div class="card-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="relative grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-      <div>
-        <p class="text-sm font-semibold text-accent">{t.offerKicker}</p>
-        <h2 id="offre-title" class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{t.offerTitle}</h2>
-        <p class="mt-4 text-muted">{t.offerText}</p>
+<!-- Hero : la promesse, les deux actions, les étapes et le schéma ERP animé. -->
+<section class="relative overflow-hidden" aria-labelledby="hero-title">
+  <div class="card-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class={`${section} relative grid items-center gap-10 py-14 sm:py-20 lg:min-h-[calc(100dvh-10rem)] lg:grid-cols-[1.05fr_1fr]`}>
+    <div>
+      <h1 id="hero-title" class="text-[2rem] leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-[2.6rem] xl:text-6xl">{t.offerTitle}</h1>
+      <p class="mt-6 max-w-xl text-lg text-muted">{t.pitch}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
         <a
           href="#contact"
-          class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 font-semibold text-on-accent transition-opacity duration-200 hover:opacity-90"
+          class="inline-flex min-h-12 items-center gap-2 rounded-lg bg-accent px-6 font-semibold text-on-accent transition-opacity duration-200 hover:opacity-90"
         >
           {t.offerCta}
           <Icon name="arrow-right" class="size-4" />
         </a>
-        <OfferSteps steps={t.offerSteps} />
+        <a
+          href="#projets"
+          class="inline-flex min-h-12 items-center rounded-lg border border-line bg-card px-6 font-semibold transition-colors duration-200 hover:border-accent"
+        >
+          {t.seeProjects}
+        </a>
       </div>
-      <ErpHub modules={t.hubModules} center={t.hubCenter} label={t.hubLabel} />
+      <OfferSteps steps={t.offerSteps} />
     </div>
+    <ErpHub modules={t.hubModules} center={t.hubCenter} label={t.hubLabel} />
   </div>
 </section>
 

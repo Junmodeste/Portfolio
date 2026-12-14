@@ -102,3 +102,10 @@
     linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 24px 24px,
     radial-gradient(circle at 30% 20%, var(--accent-soft), var(--card) 75%);
 }
+
+/* Halo doux derrière le hero, aux couleurs du schéma ERP. */
+.hero-glow {
+  background:
+    radial-gradient(40rem 28rem at 78% 45%, color-mix(in srgb, #7c3aed 14%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 95% 85%, color-mix(in srgb, #db2777 10%, transparent), transparent 70%);
+}

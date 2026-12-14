@@ -291,6 +291,7 @@ export const ui = {
     projectsIntro: 'Code ouvert, testé, documenté en français et en anglais.',
     featured: 'Projet phare',
     viewCode: 'Voir le code',
+    seeProjects: 'Voir les projets',
     viewSite: 'Voir le site',
     expertiseTitle: 'Ce que je fais',
     expertise: [
@@ -326,9 +327,7 @@ export const ui = {
     eventsTitle: 'Événements tech',
     eventsIntro: 'Conférences et rencontres tech auxquelles je participe.',
     socialLabel: 'Me retrouver',
-    offerKicker: 'Mon offre',
     offerTitle: 'Votre Odoo en production, et quelqu’un pour vous accompagner ensuite.',
-    offerText: 'Pour les entreprises et PME d’Afrique de l’Ouest : je mets en place votre base Odoo, je forme vos équipes, puis je reste disponible pour l’ajuster.',
     offerSteps: [
       { title: 'Installation et configuration', text: 'Une base Odoo adaptée à vos processus, prête à l’emploi.' },
       { title: 'Formation', text: 'Vos équipes prennent l’outil en main, sur vos propres données.' },
@@ -364,6 +363,7 @@ export const ui = {
     projectsIntro: 'Open, tested code, documented in French and English.',
     featured: 'Featured project',
     viewCode: 'View code',
+    seeProjects: 'See projects',
     viewSite: 'Visit site',
     expertiseTitle: 'What I do',
     expertise: [
@@ -399,9 +399,7 @@ export const ui = {
     eventsTitle: 'Tech events',
     eventsIntro: 'Tech conferences and gatherings I take part in.',
     socialLabel: 'Find me on',
-    offerKicker: 'What I offer',
     offerTitle: 'Your Odoo in production, with someone by your side afterwards.',
-    offerText: 'For companies and SMEs in West Africa: I set up your Odoo database, train your teams, then stay available to fine-tune it.',
     offerSteps: [
       { title: 'Installation and configuration', text: 'An Odoo database shaped around your processes, ready to use.' },
       { title: 'Training', text: 'Your teams learn the tool on their own data.' },
