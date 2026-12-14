@@ -14,11 +14,11 @@ const otherHome = lang === 'fr' ? `${base}en/` : base;
 const canonical = new URL(home, Astro.site);
 
 const nav = [
-  { href: '#projets', label: t.nav.projects },
-  { href: '#expertise', label: t.nav.expertise },
-  { href: '#parcours', label: t.nav.experience },
-  ...(events.length ? [{ href: '#evenements', label: t.nav.events }] : []),
-  { href: '#contact', label: t.nav.contact },
+  { href: '#projets', label: t.nav.projects, icon: 'folder' },
+  { href: '#expertise', label: t.nav.expertise, icon: 'sparkles' },
+  { href: '#parcours', label: t.nav.experience, icon: 'briefcase' },
+  ...(events.length ? [{ href: '#evenements', label: t.nav.events, icon: 'calendar' }] : []),
+  { href: '#contact', label: t.nav.contact, icon: 'mail' },
 ];
 ---
 
@@ -50,7 +50,8 @@ const nav = [
       })();
     </script>
   </head>
-  <body class="min-h-dvh">
+  <!-- Sur mobile, réserve la place de la barre de navigation du bas. -->
+  <body class="min-h-dvh pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
@@ -112,13 +113,40 @@ const nav = [
       <div
         class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6"
       >
-        <p>© {new Date().getFullYear()} {profile.name}. {t.footer}</p>
+        <div class="space-y-1">
+          <p>© {new Date().getFullYear()} {profile.name}. {t.footer}</p>
+          <p class="inline-flex items-center gap-1.5">
+            <Icon name="map-pin" class="size-4" />
+            {t.location}
+          </p>
+        </div>
         <a href="https://github.com/Junmodeste/Portfolio" class="inline-flex min-h-11 items-center gap-2 hover:text-fg">
           <Icon name="github" class="size-4" />
           {t.source}
         </a>
       </div>
     </footer>
+
+    <nav
+      aria-label="Navigation"
+      class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+    >
+      <ul class="mx-auto flex max-w-md">
+        {
+          nav.map((item) => (
+            <li class="flex-1">
+              <a
+                href={item.href}
+                class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs text-muted transition-colors duration-200 hover:text-accent"
+              >
+                <Icon name={item.icon} class="size-5" />
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
     <script>
       const root = document.documentElement;
